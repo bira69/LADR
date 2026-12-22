@@ -19,12 +19,18 @@ def validate_scalar(value: Scalar, field: Field) -> Union[float, complex]:
     
             if value.imag != 0:
                 raise ValueError(f"{value} is not in R.")
+            return float(value.real)
+
+        if isinstance(value, (int, float)):
             return float(value)
+        raise TypeError(f"Expected real scalr for R, got {type(value).__name__}.")
 
-        if field == "C":
+    if field == "C":
+        if isinstance(value, (int, float, complex)):
             return complex(value)
+        raise TypeError(f"Expected complex scalar for C, got {type(value).__name__}.")
 
-        raise ValueError(f"Unsupported field: {field!r}")
+    raise ValueError(f"Unsupported field: {field!r}")
 
 def modulus(z: complex) -> float:
     return math.hypot(z.real, z.imag)

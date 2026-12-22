@@ -45,3 +45,6 @@ class FnVector:
     def _check(self, other: FnVector) -> None:
         if self.field != other.field or len(self) != len(other):
             raise ValueError("Vectors must share the same field and dimension.")
+
+    def __len__(self) -> int:
+        return len(self.coordinates)
